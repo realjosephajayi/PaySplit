@@ -1,0 +1,38 @@
+# Calls the sweep endpoint every 15 minutes. Vercel Hobby cron runs at most
+# once a day, so this picks up missed split runs and re-checks pending
+# transfers in between (FR-18, FR-28). The endpoint is built on day 2.
+#
+# Inert until both are set in GitHub → Settings → Secrets and variables → Actions:
+#   variable SWEEP_URL    e.g. https://<your-app>.vercel.app/api/v1/cron/sweep
+#   secret   CRON_SECRET  the same value as CRON_SECRET in Vercel
+# Scheduled workflows only run from the default branch.
+name: Sweep
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      SWEEP_URL: ${{ vars.SWEEP_URL }}
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+    steps:
+      - name: Skip until configured
+        if: env.SWEEP_URL == '' || env.CRON_SECRET == ''
+        run: echo "SWEEP_URL or CRON_SECRET is not set yet, so there is nothing to call."
+
+      - name: Call the sweep endpoint
+        if: env.SWEEP_URL != '' && env.CRON_SECRET != ''
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 120 \
+            -X POST -H "Authorization: Bearer ${CRON_SECRET}" "${SWEEP_URL}"

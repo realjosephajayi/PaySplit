@@ -1,0 +1,28 @@
+{
+  "name": "paysplit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "PaySplit: automatic salary splitting with a double-entry ledger.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @paysplit/web dev",
+    "build": "pnpm --filter @paysplit/web build",
+    "lint": "eslint .",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "db:generate": "pnpm --filter @paysplit/db db:generate",
+    "db:migrate": "pnpm --filter @paysplit/db db:migrate"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "16.5.1",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3"
+  }
+}

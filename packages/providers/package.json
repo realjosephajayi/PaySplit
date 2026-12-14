@@ -1,0 +1,24 @@
+{
+  "name": "@paysplit/providers",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Dojah, Paystack and Resend adapters. They implement the ports in @paysplit/core.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@paysplit/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

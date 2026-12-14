@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, typecheck and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      # Reads the pnpm version from packageManager in package.json.
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+  # Applies new Drizzle migrations to Supabase after the checks pass on main,
+  # on every push and on a manual run (Actions → CI → Run workflow).
+  # Needs the repository secret DATABASE_URL_DIRECT: the Supabase session
+  # pooler URI (port 5432, IPv4). Until it is set, this job only warns.
+  migrate:
+    name: Migrate database
+    needs: check
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: migrate
+      cancel-in-progress: false
+    env:
+      DATABASE_URL_DIRECT: ${{ secrets.DATABASE_URL_DIRECT }}
+    steps:
+      - name: Skip until configured
+        if: env.DATABASE_URL_DIRECT == ''
+        run: echo "::warning::DATABASE_URL_DIRECT is not set, so migrations were not applied."
+
+      - uses: actions/checkout@v6
+        if: env.DATABASE_URL_DIRECT != ''
+
+      - uses: pnpm/action-setup@v6
+        if: env.DATABASE_URL_DIRECT != ''
+
+      - uses: actions/setup-node@v6
+        if: env.DATABASE_URL_DIRECT != ''
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - if: env.DATABASE_URL_DIRECT != ''
+        run: pnpm install --frozen-lockfile
+
+      - name: Apply migrations
+        if: env.DATABASE_URL_DIRECT != ''
+        run: pnpm db:migrate

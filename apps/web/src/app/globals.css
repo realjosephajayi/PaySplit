@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens from the Figma file "PaySplit" → Style Guide → Colors
+ * (written up in PaySplit_Context.md §5). Tailwind's default palette is
+ * removed so pages can only use Figma colours. Confirm hexes and the font in
+ * Figma Dev Mode once access is granted.
+ *
+ * Accessibility: white text on primary-500 is 2.6:1 and green/orange text on
+ * white is about 2.2:1, below WCAG AA (4.5:1 for normal text). Use primary-700,
+ * gray-700 or darker for small text on light backgrounds.
+ */
+@theme {
+  --color-*: initial;
+
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  /* Backgrounds */
+  --color-page: #fbfdff;
+  --color-surface: #ffffff;
+  --color-offwhite-50: #fbfbfb;
+  --color-offwhite-100: #f7f7f7;
+
+  /* Accents: red for errors and delete, green for success and money in */
+  --color-red: #ff383c;
+  --color-green: #34c759;
+  --color-orange: #ff9538;
+  --color-danger: #ff383c;
+  --color-success: #34c759;
+  --color-warning: #ff9538;
+  /* Not in Figma: darker shades for small text, because the Figma red and
+     green on white are 3.6:1 and 2.2:1 (WCAG AA needs 4.5:1). Fills keep the
+     Figma colours. */
+  --color-danger-700: #b3261e; /* 6.5:1 on white */
+  --color-success-700: #1b7a3a; /* 5.4:1 on white */
+
+  /* Gray */
+  --color-gray-50: #f5f5f5;
+  --color-gray-100: #ebebeb;
+  --color-gray-150: #e1e1e1;
+  --color-gray-200: #d7d7d7;
+  --color-gray-300: #c2c2c2;
+  --color-gray-400: #aeaeae;
+  --color-gray-500: #9a9a9a;
+  --color-gray-600: #7c7c7c;
+  --color-gray-700: #5f5f5f;
+  --color-gray-800: #414141;
+  --color-gray-850: #323232;
+
+  /* Primary blue: 500 is primary buttons and the active nav item */
+  --color-primary-50: #ebf6fe; /* approximate in the notes; confirm in Figma */
+  --color-primary-100: #d6edfd;
+  --color-primary-150: #c2e5fc;
+  --color-primary-200: #addcfb;
+  --color-primary-300: #85caf9;
+  --color-primary-400: #5cb9f7;
+  --color-primary-500: #33a7f5;
+  --color-primary-600: #2986c4;
+  --color-primary-700: #1f6493;
+  --color-primary-800: #144362;
+  --color-primary-850: #0f324a;
+
+  /* Wallet card accents seen in the Figma wallet cards (fills and icons only). */
+  --color-purple: #8e51ff;
+  --color-purple-700: #6b2fd6; /* 6.2:1 on white, for small text */
+  /* Extra segment colours of the Figma allocation bar. */
+  --color-cyan: #3ee3ea;
+  --color-royal: #1c3ea8;
+
+  /* Signed-in hero: near-black to deep navy, as in the Figma dashboard. */
+  --color-hero: #05080c;
+
+  /* Modals: 400–678 px wide, 20 px radius, Figma "Shadow xl" */
+  --radius-modal: 20px;
+  --shadow-xl: 0 8px 8px -4px rgb(16 24 40 / 0.04), 0 20px 24px -4px rgb(16 24 40 / 0.1);
+  --shadow-xs: 0 1px 2px 0 rgb(16 24 40 / 0.05);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-gray-850);
+}
+
+/* Light blue wash used on the Figma stat cards. */
+.stat-wash {
+  background-image: linear-gradient(160deg, var(--color-primary-50) 0%, #f5fbff 60%, #ffffff 100%);
+}
+
+/* Dark hero behind the dashboard greeting. */
+.hero-wash {
+  background-color: var(--color-hero);
+  background-image:
+    radial-gradient(120% 140% at 75% 0%, rgb(20 67 98 / 0.55) 0%, transparent 60%),
+    linear-gradient(180deg, #020305 0%, #07131d 100%);
+}
+
+/* Chevron for native selects, as in the Figma dropdowns. */
+.select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23323232' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 20px;
+}
+
+/* Dark diagonal-striped fill of the Figma wallet target bar. */
+.stripe-fill {
+  background-color: #111;
+  background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.09) 0 3px, transparent 3px 7px);
+}
+
+/* Public landing and the backdrop behind the authentication frames. */
+.ps-backdrop {
+  background: radial-gradient(ellipse 49% 97% at 13% 103%, #103044, transparent 89%),
+    radial-gradient(ellipse 35% 72% at 70% 66%, #102431, transparent 88%),
+    linear-gradient(110deg, #010101, #121212);
+}
+.ps-scene {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 112rem;
+  min-height: max(100dvh, min(56vw, 63rem));
+  isolation: isolate;
+}
+.ps-nav {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 21px 3.5%;
+}
+.ps-nav nav[aria-label="Explore"] { position: absolute; left: 50%; transform: translateX(-50%); }
+.ps-laptop {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  width: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 5%), linear-gradient(to right, transparent 39.3%, black 42%), linear-gradient(transparent 79.25%, black 83%);
+  mask-composite: intersect, add;
+}
+.ps-message {
+  position: absolute;
+  top: calc(50% - min(12.7vw, 14.22rem));
+  left: 3.9%;
+  width: 36%;
+}
+.ps-headline {
+  font-size: min(4.72vw, 5.28rem);
+  line-height: .9;
+  letter-spacing: -.013em;
+  font-weight: 400;
+}
+.ps-auth { color: #344054; }
+.ps-auth input:not([type="checkbox"]) { height: 60px; border-radius: 12px; }
+.ps-auth input::placeholder { color: #667085; }
+.ps-auth input + button[aria-pressed] { top: 38px; }
+.ps-auth button[type="submit"]:not(.ps-resend) { height: 60px; background: var(--color-primary-500); color: white; }
+.ps-auth button[type="submit"]:not(.ps-resend):hover { background: var(--color-primary-700); }
+.ps-auth:not(:has(.ps-welcome)) a:not([aria-label]) { color: #289be6; }
+.ps-auth:not(:has(.ps-welcome)) a:not([aria-label]):hover { color: var(--color-primary-700); }
+.ps-auth:has(.ps-welcome) { max-width: 804px; padding-top: 0; overflow: hidden; }
+.ps-auth:has(.ps-welcome) > a { display: none; }
+@media (max-width: 900px) {
+  .ps-nav { padding: 18px 5%; flex-wrap: wrap; }
+  .ps-nav nav[aria-label="Explore"] { position: static; transform: none; order: 3; width: 100%; font-size: 14px; }
+  .ps-scene { display: flex; flex-direction: column; justify-content: space-between; }
+  .ps-message { position: static; margin: auto; padding: 40px 0 12px; width: min(90%, 480px); }
+  .ps-headline { font-size: min(11.7vw, 62px); line-height: .98; }
+  .ps-laptop { position: relative; order: 3; width: 155%; max-width: none; margin-left: -51%; margin-top: auto; }
+  .ps-auth input:not([type="checkbox"]), .ps-auth button[type="submit"]:not(.ps-resend) { height: 52px; }
+  .ps-auth input + button[aria-pressed] { top: 34px; }
+}
+@media (prefers-contrast: more) {
+  .ps-auth button[type="submit"]:not(.ps-resend), .ps-nav a[href="/sign-up"] { background: var(--color-primary-700); }
+  .ps-auth:not(:has(.ps-welcome)) a:not([aria-label]) { color: var(--color-primary-800); }
+}
+.ps-rays {
+  max-width: 460px;
+  background: radial-gradient(ellipse, transparent 8%, white 70%),
+    repeating-conic-gradient(#f3f3f3 0deg 20deg, transparent 21deg 38deg);
+}
+.ps-auth input[name="code"] { height: 100%; }
+.ps-auth input:focus + .ps-code [data-current="true"] {
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px var(--color-primary-50);
+}

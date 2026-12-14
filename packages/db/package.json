@@ -1,0 +1,31 @@
+{
+  "name": "@paysplit/db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Drizzle schema and migrations for Supabase Postgres. Money columns are bigint kobo.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:check": "drizzle-kit check"
+  },
+  "dependencies": {
+    "@paysplit/core": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "postgres": "^3.4.11"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^22.20.8",
+    "drizzle-kit": "0.31.11",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
