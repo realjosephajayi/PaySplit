@@ -1,5 +1,10 @@
 # PaySplit
 
+## Required submission materials
+
+- **Demo video:** [Watch the PaySplit demo](https://drive.google.com/file/d/1tBa9227ahKgu4uXIGw2-r-EGtJugKeKU/view?usp=drivesdk)
+- **Required tool-choice writeup:** [Tools, sandboxes, platforms, languages, frameworks, and reasons](docs/tool-choice.md)
+
 [![CI](https://github.com/realjosephajayi/PaySplit/actions/workflows/ci.yml/badge.svg)](https://github.com/realjosephajayi/PaySplit/actions/workflows/ci.yml)
 
 PaySplit lets employees decide where their salary goes before payday. Once Paystack confirms a deposit, PaySplit applies the employee’s rules in priority order, moves money into savings wallets, sends transfers to beneficiaries and leaves the remainder in the salary account.

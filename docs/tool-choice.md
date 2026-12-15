@@ -4,6 +4,13 @@
 
 The most important design choice was to keep the split calculation independent of the payment provider. A salary can arrive through a dedicated account or a test checkout. Once the server verifies the payment, both routes use the same allocation rules and ledger.
 
+## Development workspace and source hosting
+
+| Choice | Why it fits PaySplit |
+| --- | --- |
+| Manus Sandbox on Linux | An isolated cloud workspace for repository edits and app review, separate from the user's personal computer. |
+| GitHub public repository | Makes the source and setup documentation available for assessment and keeps changes reviewable. GitHub Actions runs automated checks. |
+
 ## Application and interface
 
 | Choice | Why it fits PaySplit |
