@@ -2,7 +2,7 @@
 
 ## Required submission materials
 
-- **Demo video:** [Watch the PaySplit demo](https://drive.google.com/file/d/1tBa9227ahKgu4uXIGw2-r-EGtJugKeKU/view?usp=drivesdk)
+- **Demo video:** [Watch the PaySplit demo](https://drive.google.com/file/d/1b9z16OEJP336iW_y7UpY8dndrEjFjfXj/view?usp=drivesdk)
 - **Required tool-choice writeup:** [Tools, sandboxes, platforms, languages, frameworks, and reasons](docs/tool-choice.md)
 
 [![CI](https://github.com/realjosephajayi/PaySplit/actions/workflows/ci.yml/badge.svg)](https://github.com/realjosephajayi/PaySplit/actions/workflows/ci.yml)
