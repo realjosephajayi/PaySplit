@@ -84,7 +84,7 @@ export function LandingScene({ background = false }: { background?: boolean }) {
         <Modal title={info[topic].title} open onClose={() => setTopic(null)} width="max-w-md">
           <p className="text-center leading-relaxed text-gray-800">{info[topic].body}</p>
           {topic === "Contact" ? (
-            <a className="mt-5 block text-center text-primary-700 underline" href="https://github.com/maleficboss/paysplit/issues">Open GitHub issues</a>
+            <a className="mt-5 block text-center text-primary-700 underline" href="https://github.com/realjosephajayi/PaySplit/issues">Open GitHub issues</a>
           ) : (
             <Link href="/sign-up" className="mt-5 block rounded-xl bg-primary-700 p-3 text-center text-white">Get Started</Link>
           )}
